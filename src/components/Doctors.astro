@@ -1,0 +1,87 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { clinic, leads, team } from "../data/clinic";
+const note = "Розділ у розробці";
+---
+<Section id="doctors" rec="UX-R05" class="doctors">
+  <div class="container">
+    <div class="doctors__head">
+      <h2>Лікарі клініки</h2>
+      <p class="doctors__lede">Тринадцять лікарів, кожен зі своєю спеціалізацією. Наукові ступені видно одразу, без переходів на інші сторінки.</p>
+    </div>
+
+    <ul class="leads">
+      {leads.map((d, i) => (
+        <li class="person person--lead">
+          <div class="person__frame">
+            <Picture src={d.photo} alt={`${d.name}, ${d.role.toLowerCase()}`} formats={["avif", "webp"]} widths={[320, 480, 667]} sizes="(min-width: 1280px) 400px, (min-width: 768px) 30vw, 90vw" loading="lazy" decoding="async" class="person__img" />
+          </div>
+          <div class="person__text">
+            <h3 class="person__name">{d.name}</h3>
+            <p class="person__role">{d.role}</p>
+            {d.degree && <p class="person__degree">{d.degree}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <ul class="team">
+      {team.map((d) => (
+        <li class="person">
+          <div class="person__frame">
+            <Picture src={d.photo} alt={`${d.name}, ${d.role.toLowerCase()}`} formats={["avif", "webp"]} widths={[200, 320, 480]} sizes="(min-width: 1280px) 230px, (min-width: 768px) 18vw, 44vw" loading="lazy" decoding="async" class="person__img" />
+          </div>
+          <div class="person__text">
+            <h3 class="person__name person__name--sm">{d.name}</h3>
+            <p class="person__role">{d.role}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="doctors__foot">
+      <FutureLink note={note} class="doctors__all">Сторінки лікарів</FutureLink>
+      <a class="btn btn--primary" href={clinic.phones[0].href}><Icon name="phone" />Записатися до лікаря</a>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.doctors) { padding-bottom: var(--section-gap); }
+  .doctors__head { display: grid; gap: var(--space-md); margin-bottom: var(--space-2xl); }
+  .doctors__lede { color: var(--color-muted); max-width: 46ch; }
+  .leads { display: grid; gap: var(--space-xl); margin-bottom: var(--space-3xl); }
+  .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap); }
+  .person { display: grid; align-content: start; }
+  .person__text { display: grid; gap: var(--space-2xs); align-content: start; }
+  .person--lead { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-md); align-items: end; }
+  .person--lead .person__frame { margin-bottom: 0; }
+  .person__frame { overflow: hidden; border-radius: var(--radius-leaf); margin-bottom: var(--space-sm); background: var(--color-surface); }
+  .person__img, .person__img :global(img) { display: block; width: 100%; aspect-ratio: 3 / 4; height: auto; object-fit: cover; object-position: 50% 15%; }
+  .person :global(picture) { display: block; }
+  .person__name { font-size: var(--text-base); line-height: 1.2; }
+  @media (min-width: 768px) { .person__name { font-size: var(--text-md); } }
+  .person__name--sm { font: 600 var(--text-sm)/1.3 var(--font-body); }
+  .person__role { font-size: var(--text-sm); color: var(--color-muted); line-height: 1.4; }
+  .person__degree { font-size: var(--text-sm); font-weight: 600; line-height: 1.4; margin-top: var(--space-2xs); }
+  @media (min-width: 768px) {
+    .person--lead .person__role { font-size: var(--text-base); }
+    .person--lead .person__degree { font-size: var(--text-base); }
+  }
+  .doctors__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-lg); margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: var(--hairline) solid var(--color-border); }
+  .doctors__foot :global(.doctors__all) { font-weight: 600; min-height: 44px; }
+
+  @media (min-width: 768px) {
+    .doctors__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; }
+    .doctors__head h2 { grid-column: 1 / 7; text-wrap: balance; }
+    .doctors__lede { grid-column: 7 / -1; }
+    .leads { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+    .leads .person:nth-child(2) { padding-top: var(--space-3xl); }
+    .person--lead { grid-template-columns: minmax(0, 1fr); gap: 0; align-items: start; }
+    .person--lead .person__frame { margin-bottom: var(--space-sm); }
+    .team { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+</style>

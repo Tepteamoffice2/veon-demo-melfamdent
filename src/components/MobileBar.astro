@@ -1,0 +1,17 @@
+---
+// Bottom contact bar on phones (UX-R02): appears once the first screen has scrolled away.
+import Icon from "./Icon.astro";
+import { clinic } from "../data/clinic";
+---
+<nav class="mobile-bar" aria-label="Швидкий зв'язок" data-mobile-bar data-rec="UX-R02">
+  <a class="btn btn--primary mobile-bar__call" href={clinic.phones[0].href}><Icon name="phone" />Зателефонувати</a>
+  <a class="btn btn--ghost btn--square mobile-bar__sq" href={clinic.viber} aria-label="Написати у Viber"><Icon name="viber" size={24} /></a>
+  <a class="btn btn--ghost btn--square mobile-bar__sq" href={clinic.telegram} aria-label="Написати у Telegram"><Icon name="telegram" size={24} /></a>
+</nav>
+
+<style>
+  .mobile-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; gap: var(--space-xs); padding: var(--space-xs) var(--space) calc(var(--space-xs) + env(safe-area-inset-bottom)); background: var(--color-bg); border-top: var(--hairline) solid var(--color-border); transition: transform var(--dur-mid) var(--ease-out), visibility 0s linear 0s; }
+  .mobile-bar__call { flex: 1 1 auto; }
+  @media (min-width: 768px) { .mobile-bar { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .mobile-bar { transition: none; } }
+</style>

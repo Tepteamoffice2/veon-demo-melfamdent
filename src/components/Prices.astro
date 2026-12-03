@@ -1,0 +1,66 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { clinic, priceRows, priceSections } from "../data/clinic";
+---
+<Section id="prices" rec="UX-R07,S-R009" class="prices">
+  <div class="container prices__grid">
+    <div class="prices__head">
+      <h2>Ціни</h2>
+      <p class="prices__lede">Прайс клініки відкритий: вартість видно без дзвінка.</p>
+      <p class="prices__date">Ціни з прайсу клініки, грудень 2026</p>
+    </div>
+
+    <div class="prices__body">
+      <table class="ledger">
+        <caption class="visually-hidden">Вибрані ціни з прайсу клініки</caption>
+        <tbody>
+          {priceRows.map((r) => (
+            <tr><th scope="row">{r.what}</th><td class="tnum">{r.value}</td></tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div class="sections">
+        <h3 class="sections__title">Розділи повного прайсу</h3>
+        <ul class="sections__list">
+          {priceSections.map((s) => <li>{s}</li>)}
+        </ul>
+      </div>
+
+      <div class="prices__actions">
+        <a class="btn btn--primary" href={clinic.phones[0].href}><Icon name="phone" />Уточнити вартість</a>
+        <FutureLink note="Розділ у розробці" class="prices__full">Повний прайс</FutureLink>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.prices) { background: var(--color-surface); padding-block: var(--section-gap); }
+  .prices__grid { display: grid; gap: var(--space-2xl); }
+  .prices__head { display: grid; gap: var(--space-md); align-content: start; }
+  .prices__lede { font-size: var(--text-md); line-height: 1.4; max-width: 30ch; }
+  .prices__date { font-size: var(--text-sm); color: var(--color-muted); }
+  .prices__body { display: grid; gap: var(--space-2xl); }
+  .ledger { width: 100%; border-collapse: collapse; }
+  .ledger tr { border-top: var(--hairline) solid var(--color-border-strong); }
+  .ledger tr:last-child { border-bottom: var(--hairline) solid var(--color-border-strong); }
+  .ledger th { text-align: left; font-weight: 400; padding: var(--space-md) var(--space-md) var(--space-md) 0; vertical-align: baseline; }
+  .ledger td { text-align: right; white-space: nowrap; padding-block: var(--space-md); font: 700 var(--text-md)/1.1 var(--font-display); vertical-align: baseline; }
+  .sections { display: grid; gap: var(--space-sm); }
+  .sections__title { font: 600 var(--text-base)/1.3 var(--font-body); }
+  .sections__list { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  .sections__list li { padding: var(--space-2xs) var(--space-sm); border: var(--hairline) solid var(--color-border-strong); border-radius: 12px 12px 12px 3px; font-size: var(--text-sm); }
+  .prices__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }
+  .prices__actions :global(.prices__full) { font-weight: 600; min-height: 44px; }
+
+  @media (min-width: 1024px) {
+    .prices__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .prices__head { grid-column: 1 / 5; position: sticky; top: calc(var(--header-h) + var(--space-xl)); align-self: start; }
+    .prices__body { grid-column: 6 / -1; }
+    .ledger th { font-size: var(--text-md); padding-block: var(--space-lg); }
+    .ledger td { font-size: var(--text-xl); padding-block: var(--space-lg); }
+  }
+</style>

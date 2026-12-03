@@ -1,0 +1,65 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { clinic, kidsDoctors } from "../data/clinic";
+---
+<Section id="kids" rec="UX-R04" class="kids">
+  <div class="container">
+    <div class="kids__field on-kids">
+      <div class="kids__doctors">
+        {kidsDoctors.map((d) => (
+          <figure class="kids__doc">
+            <Picture src={d.photo} alt={`${d.name}, ${d.role.toLowerCase()}`} formats={["avif", "webp"]} widths={[240, 360, 520]} sizes="(min-width: 1024px) 260px, 45vw" loading="lazy" decoding="async" class="kids__img" />
+            <figcaption><strong>{d.short}</strong><span>{d.role}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div class="kids__body">
+        <h2>Дітям</h2>
+        <p class="kids__lede">Окремий дитячий кабінет і два дитячі стоматологи. Перший візит можна почати зі знайомства.</p>
+        <ul class="kids__facts">
+          <li><span class="kids__fact-main">Адаптаційний прийом до 30 хвилин</span><span class="kids__fact-value tnum">650 грн</span></li>
+          <li><span class="kids__fact-main">Консультація дитячого стоматолога</span><span class="kids__fact-value tnum">750 грн</span></li>
+          <li><span class="kids__fact-main">Лікування під наркозом</span><span class="kids__fact-note">з анестезіологом вищої категорії</span></li>
+          <li><span class="kids__fact-main">Дитячий кабінет</span><span class="kids__fact-note">один із семи кабінетів клініки</span></li>
+        </ul>
+        <a class="btn btn--primary kids__cta" href={clinic.phones[0].href}><Icon name="phone" />Записати дитину</a>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.kids) { padding-bottom: var(--section-gap); }
+  .kids__field { display: grid; gap: var(--space-xl); background: var(--color-kids); border-radius: var(--radius-leaf); padding: var(--space-lg) var(--space-md) var(--space-xl); }
+  .kids__doctors { order: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--space-sm); }
+  .kids__body { order: 1; }
+  .kids__doc { margin: 0; display: grid; gap: var(--space-xs); }
+  .kids__img, .kids__img :global(img) { width: 100%; aspect-ratio: 3 / 4; height: auto; object-fit: cover; object-position: 50% 15%; border-radius: var(--radius-leaf); }
+  :global(.kids) :global(picture) { display: block; }
+  .kids__doc figcaption { display: grid; font-size: var(--text-sm); line-height: 1.35; }
+  .kids__doc strong { font-weight: 600; }
+  .kids__body { display: grid; gap: var(--space-lg); align-content: start; }
+  .kids__lede { font-size: var(--text-md); line-height: 1.4; max-width: 34ch; }
+  .kids__facts { display: grid; }
+  .kids__facts li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-2xs) var(--space-md); padding-block: var(--space-md); border-top: var(--hairline) solid var(--color-text); }
+  .kids__facts li:last-child { border-bottom: var(--hairline) solid var(--color-text); }
+  .kids__fact-main { font-weight: 600; }
+  .kids__fact-value { font: 700 var(--text-lg)/1 var(--font-display); }
+  .kids__fact-note { grid-column: 1 / -1; font-size: var(--text-sm); }
+  .kids__cta { justify-self: stretch; }
+
+  @media (min-width: 768px) {
+    .kids__field { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); padding: var(--space-2xl); }
+    .kids__doctors { order: 0; grid-column: 1 / 6; align-self: start; gap: var(--space-md); }
+    .kids__body { order: 0; }
+    .kids__body { grid-column: 7 / -1; }
+    .kids__cta { justify-self: start; }
+  }
+  @media (min-width: 1280px) {
+    .kids__field { padding: var(--space-3xl); }
+    .kids__body h2 { font-size: var(--text-section); }
+  }
+</style>

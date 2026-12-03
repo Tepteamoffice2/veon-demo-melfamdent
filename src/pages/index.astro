@@ -1,0 +1,55 @@
+---
+// Homepage of the demo: design/concept.md (veon-concept), ux/demo-home.md, facts from veon/client.json.
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Directions from "../components/Directions.astro";
+import Kids from "../components/Kids.astro";
+import Doctors from "../components/Doctors.astro";
+import Safety from "../components/Safety.astro";
+import Prices from "../components/Prices.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { clinic, leads } from "../data/clinic";
+
+const h1 = "Сімейна стоматологія в Івано-Франківську — від першого зуба до імпланта";
+const title = "Сімейна стоматологія Мельничука в Івано-Франківську — діти і дорослі";
+const description = "Лікування зубів для всієї родини: дитячий кабінет, наркоз, імплантація, брекети, власний КТ. 13 лікарів, відкритий прайс. вул. Андрія Мельника, 9а";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  name: clinic.name,
+  telephone: clinic.phones.map((p) => p.label.replace(/\s/g, "")),
+  email: clinic.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Андрія Мельника, 9а",
+    addressLocality: "Івано-Франківськ",
+    addressCountry: "UA",
+  },
+  openingHoursSpecification: [{
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "09:00",
+    closes: "19:00",
+  }],
+  sameAs: [clinic.instagram, clinic.facebook],
+  priceRange: "650–50000 UAH",
+  employee: leads.map((d) => ({ "@type": "Person", name: d.name, jobTitle: [d.role, d.degree].filter(Boolean).join(", ") })),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <Header slot="header" />
+  <Hero h1={h1} />
+  <Directions />
+  <Kids />
+  <Doctors />
+  <Safety />
+  <Prices />
+  <Contacts />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>

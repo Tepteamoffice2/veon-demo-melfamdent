@@ -1,0 +1,110 @@
+---
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import logo from "../assets/clinic/logo-tree.png";
+import { clinic } from "../data/clinic";
+
+const nav = [
+  { href: "#directions", label: "Послуги" },
+  { href: "#kids", label: "Дітям" },
+  { href: "#doctors", label: "Лікарі" },
+  { href: "#safety", label: "Безпека" },
+  { href: "#prices", label: "Ціни" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="site-header" data-header>
+  <div class="container site-header__bar">
+    <a class="brand" href="#top" aria-label={`${clinic.name}, на початок сторінки`}>
+      <Image src={logo} alt="" width={44} height={46} widths={[44, 88]} sizes="44px" loading="eager" class="brand__mark" />
+      <span class="brand__name" aria-hidden="true"><span>Сімейна стоматологія</span> <span>Мельничука</span></span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="site-header__phone tnum" href={clinic.phones[0].href}>{clinic.phones[0].label}</a>
+      <a class="btn btn--primary site-header__call" href={clinic.phones[0].href} data-rec="UX-R01">
+        <Icon name="phone" />Зателефонувати
+      </a>
+      <a class="call-round" href={clinic.phones[0].href} aria-label={`Зателефонувати ${clinic.phones[0].label}`}>
+        <Icon name="phone" size={22} />
+      </a>
+      <details class="menu" data-menu>
+        <summary class="menu__toggle" aria-label="Меню">
+          <span class="menu__open"><Icon name="menu" size={24} /></span>
+          <span class="menu__close"><Icon name="close" size={24} /></span>
+        </summary>
+        <div class="menu__sheet">
+          <nav aria-label="Розділи сторінки (мобільне меню)">
+            <ul class="menu__list">
+              {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            </ul>
+          </nav>
+          <div class="menu__contacts">
+            <a class="btn btn--primary" href={clinic.phones[0].href}><Icon name="phone" />Зателефонувати</a>
+            <div class="menu__messengers">
+              <a class="btn btn--ghost" href={clinic.viber}><Icon name="viber" />Viber</a>
+              <a class="btn btn--ghost" href={clinic.telegram}><Icon name="telegram" />Telegram</a>
+            </div>
+            <p class="menu__meta">{clinic.street}<br />{clinic.hours}</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--color-bg); border-bottom: var(--hairline) solid transparent; transition: border-color var(--dur-mid) var(--ease-out); }
+  .site-header.is-scrolled { border-bottom-color: var(--color-border); }
+  .site-header__bar { display: flex; align-items: center; gap: var(--space-md); min-height: var(--header-h); }
+  .brand { display: inline-flex; align-items: center; gap: var(--space-sm); text-decoration: none; margin-right: auto; min-height: 48px; }
+  .brand__mark { width: 40px; height: auto; }
+  .brand__name { display: flex; flex-direction: column; font: 700 var(--text-xs)/1.15 var(--font-display); white-space: nowrap; }
+  .nav-desktop { display: none; }
+  @media (max-width: 359px) { .brand__name { display: none; } }
+  .site-header__actions { display: flex; align-items: center; gap: var(--space-xs); }
+  .site-header__phone, .site-header__call { display: none; }
+  .call-round { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--color-accent); color: var(--color-accent-ink); transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+  .call-round:hover { background: var(--color-text); color: var(--color-inverse-text); }
+  .call-round:active { transform: scale(0.96); }
+
+  .menu__toggle { list-style: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; border: 1.5px solid var(--color-border-strong); transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+  .menu__toggle::-webkit-details-marker { display: none; }
+  .menu__toggle:hover { border-color: var(--color-text); }
+  .menu__toggle:active { background: var(--color-surface); }
+  .menu__close { display: none; }
+  .menu[open] .menu__open { display: none; }
+  .menu[open] .menu__close { display: block; }
+  .menu__sheet { position: fixed; inset: var(--header-h) 0 0 0; background: var(--color-bg); padding: var(--space-lg) var(--space) var(--space-2xl); overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-2xl); border-top: var(--hairline) solid var(--color-border); }
+  .menu__list a { display: flex; align-items: center; min-height: 56px; font: 700 var(--text-lg)/1.1 var(--font-display); text-decoration: none; border-bottom: var(--hairline) solid var(--color-border); }
+  .menu__list a:hover { color: var(--color-link); }
+  .menu__contacts { display: grid; gap: var(--space-sm); margin-top: auto; }
+  .menu__messengers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-sm); }
+  .menu__meta { color: var(--color-muted); font-size: var(--text-sm); margin-top: var(--space-xs); }
+
+  @media (min-width: 1024px) {
+    .brand__mark { width: 44px; }
+    .brand__name { font-size: var(--text-base); }
+    .menu, .call-round { display: none; }
+    .nav-desktop { display: block; }
+    .nav-desktop ul { display: flex; gap: var(--space-lg); }
+    .nav-desktop a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: var(--text-sm); text-decoration: none; background: linear-gradient(currentColor, currentColor) left 80% / 0 1.5px no-repeat; transition: background-size var(--dur-mid) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+    .nav-desktop a:hover { background-size: 100% 1.5px; }
+    .nav-desktop a:active { color: var(--color-link); }
+    .site-header__bar { gap: var(--space-xl); }
+    .site-header__call { display: inline-flex; min-height: 48px; }
+  }
+  @media (min-width: 1360px) {
+    .site-header__phone { white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; font: 700 var(--text-base)/1 var(--font-display); text-decoration: none; margin-right: var(--space-xs); }
+    .site-header__phone:hover { color: var(--color-link); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .call-round:active { transform: none; }
+  }
+</style>

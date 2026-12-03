@@ -1,0 +1,83 @@
+/* Hallmark · shape: custom (typographic hero + portrait wall, life-stage branch, people grid, dark facts, price ledger, big phone) · genre: editorial · theme: custom · job: book · idea: "Зуби всієї родини на одній гілці — від першого молочного до імпланта" · vibe: "тепла, світла, чесна, родинна, людяна" · paper: #FFFFFF · accent: #BD8150 · display: Geologica · body: Fixel Text · hero: H1 типографікою + портретна стіна 13 лікарів · nav: sticky white bar, logo-tree left, six anchors, phone as text and the leaf call button right; phone: logo, round call button, menu sheet · footer: light, logo and contacts, pages as future links, socials · imagery: client photos (13 doctor portraits, reception, Clean Hospital certificate) · signature: life-stage branch with real prices and the 13-portrait wall · axes: light/grotesk-heavy/warm · posture: committed · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P, a family clinic is a soft argument; made it concrete with prices on every stage and every doctor's face and degree on the page */
+/* Hallmark · waive 39b · call buttons and Viber/Telegram squares are 56px tall · concept 8.2 and 8.9 set 56px thumb targets for the phone-first call action of this clinic */
+/* Hallmark · waive 7b · paper is #FFFFFF from the approved concept 8.3 · clinic cleanness argument (Чиста лікарня), warmth comes from the walnut ink and caramel */
+/* Hallmark · dismissed 11 · the portrait wall is one link to #doctors; scale 1.03 on its portraits is concept 8.5 effect 3, the doctors grid itself stays still */
+/* Hallmark · dismissed 58 · the H1 is the approved veon-concept headline (city and the life-stage idea), set verbatim on three lines */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts; 8.3 and 8.9). */
+:root {
+  /* colour roles (concept 8.9) */
+  --color-bg: #FFFFFF;
+  --color-surface: #F3F0EC;
+  --color-text: #2A1F1A;
+  --color-muted: #6A5B50;
+  --color-accent: #BD8150;
+  --color-accent-ink: #2A1F1A;
+  --color-kids: #E7C4A0;
+  --color-link: #9A5F33;
+  --color-inverse-bg: #2A1F1A;
+  --color-inverse-text: #FFFFFF;
+  --color-inverse-muted: #D9CFC6;
+  --color-border: #E2DCD5;
+  --color-border-strong: #8C7B6E;
+  --color-focus: #9A5F33;
+
+  /* type */
+  --font-display: "Geologica", "Geologica Fallback", sans-serif;
+  --font-body: "Fixel Text", "Fixel Fallback", sans-serif;
+  --text-xs: 0.875rem;   /* 14 */
+  --text-sm: 1rem;       /* 16 */
+  --text-base: 1.125rem; /* 18 */
+  --text-md: 1.375rem;   /* 22 */
+  --text-lg: 1.75rem;    /* 28 */
+  --text-xl: 2.5rem;     /* 40 */
+  --text-2xl: 3.5rem;    /* 56 */
+  --text-hero: clamp(1.875rem, 0.16rem + 8.57vw, 2.75rem); /* 30 at 320, 36 at 390, 44 at 768 */
+  --text-section: clamp(2rem, 1.3rem + 2.2vw, 3.5rem);  /* 32 → 56 */
+  --text-phone: clamp(1.5rem, 0.4rem + 6vw, 5rem);
+  --lh-tight: 1.05;
+  --lh-head: 1.12;
+  --lh-body: 1.55;
+
+  /* rhythm 8 */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  --space-5xl: 128px;
+  --space: 20px;          /* page gutter: 20 / 40 / 80 */
+  --gap: 16px;            /* grid gap: 16 / 24 */
+  --section-gap: 64px;    /* 64 / 96 / 128 */
+  --container: 1280px;
+
+  /* shape: the leaf (one sharper corner) */
+  --radius: 24px 24px 24px 6px;
+  --radius-btn: 16px 16px 16px 4px;
+  --radius-leaf: 24px 24px 24px 6px;
+
+  /* chrome */
+  --header-h: 64px;
+  --control-h: 56px;
+  --hairline: 1px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 160ms;
+  --dur-mid: 240ms;
+}
+@media (min-width: 768px) {
+  :root { --space: 40px; --gap: 24px; --section-gap: 96px; }
+}
+@media (min-width: 1024px) {
+  :root { --header-h: 72px; --text-hero: clamp(3.5rem, 1rem + 4.6vw, 5.5rem); /* 63 at 1024, 82 at 1440, 88 max */ }
+}
+@media (min-width: 1280px) {
+  :root { --space: 80px; --section-gap: 128px; }
+}

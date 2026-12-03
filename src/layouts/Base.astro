@@ -1,0 +1,45 @@
+---
+import "../styles/tokens.css";
+import "../styles/fonts.css";
+import "../styles/global.css";
+import geologicaCyr from "../assets/fonts/geologica-cyrillic.woff2?url";
+import geologicaLat from "../assets/fonts/geologica-latin.woff2?url";
+import fixelRegular from "../assets/fonts/fixel-text-regular.woff2?url";
+import { getImage } from "astro:assets";
+import logo from "../assets/clinic/logo-tree.png";
+
+interface Props { lang: string; title: string; description: string; canonical?: string; }
+const { lang, title, description, canonical } = Astro.props;
+const favicon = await getImage({ src: logo, width: 64, height: 66, format: "png" });
+const touchIcon = await getImage({ src: logo, width: 180, height: 187, format: "png" });
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/png" href={favicon.src} />
+    <link rel="apple-touch-icon" href={touchIcon.src} />
+    <link rel="preload" href={geologicaCyr} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={geologicaLat} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fixelRegular} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <style is:global>html, body { overflow-x: clip; }</style>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{lang.startsWith("uk") ? "До змісту" : lang.startsWith("ru") ? "К содержанию" : "Skip to content"}</a>
+    <slot name="header" />
+    <main id="main"><slot /></main>
+    <slot name="footer" />
+    <script src="../scripts/page.ts"></script>
+  </body>
+</html>

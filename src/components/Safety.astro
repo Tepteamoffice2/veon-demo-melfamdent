@@ -1,0 +1,95 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import reception from "../assets/clinic/reception.jpg";
+import certificate from "../assets/clinic/clean-hospital.jpg";
+import { clinic } from "../data/clinic";
+---
+<Section id="safety" rec="UX-R06,SEO-R05" class="safety on-dark">
+  <div class="container safety__grid">
+    <div class="safety__head">
+      <h2>Безпека</h2>
+      <p class="safety__lede">Стерильність, ліцензія і простір, де кожен пацієнт сам у кабінеті.</p>
+    </div>
+
+    <ul class="facts">
+      <li class="fact">
+        <h3 class="fact__big tnum">7 кабінетів</h3>
+        <p class="fact__text">У кожному одночасно лише один пацієнт</p>
+      </li>
+      <li class="fact">
+        <h3 class="fact__big">Чиста лікарня</h3>
+        <p class="fact__text">Статус «безпечна для пацієнта» з <time datetime="2019-08-29">29.08.2019</time></p>
+      </li>
+      <li class="fact">
+        <h3 class="fact__big tnum">Ліцензія МОЗ №132</h3>
+        <p class="fact__text">Видана <time datetime="2019-01-18">18.01.2019</time></p>
+      </li>
+      <li class="fact">
+        <h3 class="fact__big">Рентген і КТ</h3>
+        <p class="fact__text">Власний рентген-кабінет у клініці</p>
+      </li>
+      <li class="fact">
+        <h3 class="fact__big">Облаштований заїзд</h3>
+        <p class="fact__text">Зручне перебування для людей з обмеженими можливостями</p>
+      </li>
+    </ul>
+
+    <div class="safety__media">
+      <figure class="safety__photo">
+        <Picture src={reception} alt="Рецепція і зона очікування клініки, логотип-дерево на стійці" formats={["avif", "webp"]} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 560px, 90vw" loading="lazy" decoding="async" class="safety__img" />
+        <figcaption>Рецепція клініки на вул. Андрія Мельника</figcaption>
+      </figure>
+      <figure class="safety__cert">
+        <Picture src={certificate} alt="Сертифікат «Чиста лікарня, безпечна для пацієнта» від 29.08.2019" formats={["avif", "webp"]} widths={[320, 640]} sizes="(min-width: 1024px) 280px, 60vw" loading="lazy" decoding="async" class="safety__cert-img" />
+        <figcaption>Сертифікат статусу «Чиста лікарня»</figcaption>
+      </figure>
+    </div>
+
+    <div class="ratings">
+      <h3 class="ratings__title">Зовнішні оцінки</h3>
+      <ul class="ratings__list">
+        <li><a class="ratings__link" href={clinic.barb} rel="noopener" target="_blank"><span class="ratings__value tnum">9,3</span><span>рейтинг на Barb.ua, 5 відгуків</span></a></li>
+        <li><a class="ratings__link" href={clinic.facebook} rel="noopener" target="_blank"><span class="ratings__value tnum">100%</span><span>рекомендують у Facebook, 8 відгуків</span></a></li>
+      </ul>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.safety) { background: var(--color-inverse-bg); color: var(--color-inverse-text); padding-block: var(--section-gap); }
+  .safety__grid { display: grid; gap: var(--space-2xl); }
+  .safety__head { display: grid; gap: var(--space-md); }
+  .safety__lede { color: var(--color-inverse-muted); font-size: var(--text-md); line-height: 1.4; max-width: 34ch; }
+  .facts { display: grid; }
+  .fact { display: grid; gap: var(--space-2xs); padding-block: var(--space-lg); border-top: var(--hairline) solid var(--color-muted); }
+  .fact:last-child { border-bottom: var(--hairline) solid var(--color-muted); }
+  .fact__big { font-size: var(--text-xl); line-height: 1.05; }
+  .fact__text { color: var(--color-inverse-muted); }
+  .safety__media { display: grid; gap: var(--space-lg); }
+  .safety__media figure { margin: 0; display: grid; gap: var(--space-xs); }
+  .safety__media figcaption { font-size: var(--text-sm); color: var(--color-inverse-muted); }
+  .safety__img, .safety__img :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 50%; border-radius: var(--radius-leaf); }
+  .safety__cert-img, .safety__cert-img :global(img) { width: 100%; height: auto; border-radius: var(--radius-leaf); }
+  :global(.safety) :global(picture) { display: block; }
+  .safety__cert { max-width: 320px; }
+  .ratings { display: grid; gap: var(--space-md); }
+  .ratings__title { font-size: var(--text-md); }
+  .ratings__list { display: grid; gap: var(--space-sm); }
+  .ratings__link { display: grid; gap: var(--space-2xs); justify-items: start; min-height: 48px; padding-block: var(--space-xs); color: var(--color-inverse-text); text-decoration: underline; text-decoration-color: var(--color-muted); text-underline-offset: 0.25em; text-decoration-thickness: 1px; transition: text-decoration-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  .ratings__link:hover { text-decoration-color: currentColor; color: var(--color-kids); }
+  .ratings__link:active { color: var(--color-kids); }
+  .ratings__value { font: 700 var(--text-xl)/1 var(--font-display); }
+
+  @media (min-width: 1024px) {
+    .safety__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: var(--space-3xl); }
+    .safety__head { grid-column: 1 / 6; align-content: start; }
+    .facts { grid-column: 6 / -1; grid-row: 1 / span 2; }
+    .fact { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: baseline; column-gap: var(--gap); }
+    .fact__big { font-size: var(--text-2xl); }
+    .safety__media { grid-column: 1 / 6; grid-row: 2; align-self: start; grid-template-columns: minmax(0, 1fr); }
+    .safety__cert { max-width: 260px; }
+    .ratings { grid-column: 6 / -1; }
+    .ratings__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+  }
+</style>

@@ -1,0 +1,125 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { clinic, stages, familyRow } from "../data/clinic";
+const note = "Розділ у розробці";
+---
+<Section id="directions" rec="UX-R03,UX-R07" class="directions">
+  <div class="container">
+    <div class="directions__head">
+      <h2>Напрямки лікування</h2>
+      <p class="directions__lede">Від першого молочного зуба до імпланта: уся родина лікується в одній клініці, а ціну видно одразу.</p>
+    </div>
+
+    <ol class="branch" data-branch>
+      <span class="branch__line" aria-hidden="true"></span>
+      {stages.map((s, i) => (
+        <li class="stage" style={`--i:${i}`}>
+          <details class="stage__box" open data-stage>
+            <summary class="stage__summary">
+              <span class="stage__node" aria-hidden="true"></span>
+              <h3 class="stage__title">{s.title}</h3>
+              <span class="stage__toggle" aria-hidden="true"></span>
+              <span class="stage__price">
+                <span class="stage__price-value tnum">{s.price.value}</span>
+                <span class="stage__price-what">{s.price.what}</span>
+              </span>
+            </summary>
+            <ul class="stage__services">
+              {s.services.map((name) => <li><FutureLink note={note}>{name}</FutureLink></li>)}
+              {s.anchor && <li><a class="link nowrap" href={s.anchor.href}>{s.anchor.text}</a></li>}
+            </ul>
+          </details>
+        </li>
+      ))}
+    </ol>
+
+    <div class="family">
+      <h3 class="family__title">{familyRow.title}</h3>
+      <ul class="family__services">
+        {familyRow.services.map((name) => <li><FutureLink note={note}>{name}</FutureLink></li>)}
+      </ul>
+      <p class="family__price"><span class="tnum">{familyRow.price.value}</span> {familyRow.price.what.toLowerCase()}</p>
+    </div>
+
+    <div class="directions__cta">
+      <p>Не знаєте, до якого лікаря записатися? Зателефонуйте, підкажемо.</p>
+      <a class="btn btn--primary" href={clinic.phones[0].href}><Icon name="phone" />Зателефонувати</a>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.directions) { padding-block: var(--section-gap); }
+  .nowrap { white-space: nowrap; }
+  .directions__head { display: grid; gap: var(--space-md); margin-bottom: var(--space-2xl); }
+  .directions__lede { color: var(--color-muted); max-width: 46ch; }
+
+  .branch { position: relative; display: grid; gap: 0; padding-left: var(--space-xl); }
+  .branch__line { position: absolute; left: 9px; top: 28px; bottom: 28px; width: 2px; background: var(--color-accent); transform-origin: top center; }
+  .stage { position: relative; border-bottom: var(--hairline) solid var(--color-border); }
+  .stage:first-of-type { border-top: var(--hairline) solid var(--color-border); }
+  .stage__summary { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title toggle" "price toggle"; align-items: center; gap: var(--space-2xs) var(--space-md); padding-block: var(--space-lg); cursor: pointer; }
+  .stage__title { grid-area: title; }
+  .stage__price { grid-area: price; }
+  .stage__toggle { grid-area: toggle; position: relative; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--color-border-strong); }
+  .stage__toggle::before, .stage__toggle::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; background: var(--color-text); transform: translate(-50%, -50%); transition: transform var(--dur-mid) var(--ease-out); }
+  .stage__toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .stage__box[open] .stage__toggle::after { transform: translate(-50%, -50%) rotate(0deg); }
+  .stage__summary:active .stage__toggle { background: var(--color-surface); }
+  .stage__summary::-webkit-details-marker { display: none; }
+  .stage__node { position: absolute; left: calc(-1 * var(--space-xl) + 2px); top: 30px; width: 16px; height: 16px; background: var(--color-accent); border-radius: 8px 8px 8px 2px; outline: 4px solid var(--color-bg); }
+  .stage__title { font-size: var(--text-lg); }
+  .stage__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-xs); }
+  .stage__price-value { font: 700 var(--text-md)/1.2 var(--font-display); }
+  .stage__price-what { font-size: var(--text-xs); color: var(--color-muted); }
+  .stage__services { display: grid; gap: var(--space-xs); padding-bottom: var(--space-lg); font-size: var(--text-base); }
+  .stage__summary:hover .stage__title { color: var(--color-link); }
+
+  .family { display: grid; gap: var(--space-sm); margin-top: var(--space-2xl); padding: var(--space-lg); background: var(--color-surface); border-radius: var(--radius-leaf); }
+  .family__title { font-size: var(--text-md); }
+  .family__services { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
+  .family__price { color: var(--color-muted); }
+  .family__price span { font: 700 var(--text-md)/1 var(--font-display); color: var(--color-text); }
+
+  .directions__cta { display: grid; gap: var(--space-md); margin-top: var(--space-2xl); }
+  .directions__cta p { font: 700 var(--text-md)/1.25 var(--font-display); max-width: 30ch; }
+  .directions__cta .btn { justify-self: start; }
+
+  @media (min-width: 768px) {
+    .directions__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; margin-bottom: var(--space-3xl); }
+    .directions__head h2 { grid-column: 1 / 7; text-wrap: balance; }
+    .directions__lede { grid-column: 7 / -1; }
+    .branch { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); padding-left: 0; padding-top: var(--space-2xl); }
+    .branch__line { left: 0; right: 0; top: 7px; bottom: auto; width: auto; height: 2px; transform-origin: left center; }
+    .stage, .stage:first-of-type { border: 0; }
+    .stage__summary { display: grid; grid-template-columns: 1fr; grid-template-areas: "title" "price"; gap: var(--space-md); padding-block: 0 var(--space-lg); cursor: default; }
+    .stage__toggle { display: none; }
+    .stage__summary:hover .stage__title { color: inherit; }
+    .stage__node { left: 0; top: calc(-1 * var(--space-2xl)); width: 20px; height: 20px; border-radius: 10px 10px 10px 3px; }
+    .stage__price { display: grid; justify-items: start; gap: var(--space-2xs); }
+    .stage__price-value { font-size: var(--text-xl); }
+    .stage__price-what { font-size: var(--text-sm); }
+    .stage__services { padding-top: var(--space-md); border-top: var(--hairline) solid var(--color-border); }
+    .family { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: baseline; padding: var(--space-lg) var(--space-xl); }
+    .family__title { grid-column: 1 / 4; }
+    .family__services { grid-column: 4 / 9; }
+    .family__price { grid-column: 9 / -1; text-align: right; }
+    .directions__cta { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  }
+
+  /* Effect 2 (concept 8.5): the branch draws itself, then the stage nodes appear one by one.
+     .is-pending is set by page.ts only when motion is allowed; without it everything is drawn. */
+  @media (prefers-reduced-motion: no-preference) {
+    .branch__line { transition: transform 600ms var(--ease-out); }
+    .stage__node { transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); transition-delay: calc(200ms + var(--i) * 120ms); }
+    .branch.is-pending .branch__line { transform: scaleY(0); }
+    .branch.is-pending .stage__node { opacity: 0; transform: scale(0.4); }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+    .branch__line { transition-duration: 900ms; }
+    .stage__node { transition-delay: calc(300ms + var(--i) * 120ms); }
+    .branch.is-pending .branch__line { transform: scaleX(0); }
+  }
+</style>
